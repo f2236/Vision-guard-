@@ -34,6 +34,7 @@ beforeEach(() => {
   listed = [incident(7), incident(8, "LOW")];
   api.get.mockImplementation((url, options) => {
     if (url === "/officer/cameras") return Promise.resolve({ data: [{ id: 1, name: "Webcam" }] });
+    if (url === "/officer/locations") return Promise.resolve({ data: [] });
     if (url === "/officer/incidents") {
       const severity = options?.params?.severity;
       return Promise.resolve({ data: severity ? listed.filter((item) => item.severity === severity) : listed });

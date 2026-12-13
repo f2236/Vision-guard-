@@ -1,9 +1,9 @@
 # VisionGuard — Smart Workplace Safety Management System
 
-VisionGuard watches workplace cameras with computer vision, detects missing PPE
-(helmet, safety vest, gloves) and entry into restricted areas, records each
-violation as an incident with a snapshot, and alerts safety officers in the app
-and by email.
+VisionGuard is an AI-powered workplace safety management system that monitors
+camera feeds for missing personal protective equipment (PPE)—including helmets,
+safety vests, and gloves—and restricted-area entry. It records incidents with
+snapshots and notifies safety officers in-app and by email.
 
 ## Features
 
@@ -111,3 +111,7 @@ environments, `node_modules`, large sample videos, generated annotated media and
 the generated OpenVINO model folder (rebuilt by `export_openvino.py`) stay local.
 The runtime `best_ppe_yolo11n.pt` checkpoint and the additional fine-tuned checkpoint
 are included under `backend/ai_module/models/`; the detector defaults to the former.
+
+## Presentation deployment
+
+See [deployment instructions](deployment/DEPLOYMENT.md) for the prepared local app, temporary HTTPS link, camera setup and start/stop commands. See [validation results](deployment/VALIDATION.md) for checks performed on this machine.

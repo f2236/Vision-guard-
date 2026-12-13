@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 from pathlib import Path
 from typing import Generator, Tuple, Union
@@ -39,7 +40,14 @@ def open_camera_capture(stream_url: str) -> Tuple[cv2.VideoCapture, bool, float]
     """Open one configured source and return capture, loop flag, and frame rate."""
 
     source, loop_file = resolve_capture_source(stream_url)
-    capture = cv2.VideoCapture(source)
+    # Windows Media Foundation can take longer than the API timeout to open
+    # some USB webcams. Opt into DirectShow without affecting network/files.
+    use_directshow = (
+        os.name == "nt"
+        and isinstance(source, int)
+        and os.getenv("VISIONGUARD_WEBCAM_BACKEND", "auto").strip().lower() == "dshow"
+    )
+    capture = cv2.VideoCapture(source, cv2.CAP_DSHOW) if use_directshow else cv2.VideoCapture(source)
     if not capture.isOpened():
         capture.release()
         raise CameraStreamError("Camera source is unavailable")

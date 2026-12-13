@@ -24,9 +24,10 @@ from services import email_service, password_reset_service
 
 
 def run_tests() -> None:
-    saved_env = {key: os.environ.get(key) for key in ("SMTP_USERNAME", "SMTP_PASSWORD")}
+    saved_env = {key: os.environ.get(key) for key in ("SMTP_USERNAME", "SMTP_PASSWORD", "SMTP_FROM_NAME")}
     os.environ["SMTP_USERNAME"] = "visionguard.test@gmail.com"
     os.environ["SMTP_PASSWORD"] = "abcdabcdabcdabcd"
+    os.environ["SMTP_FROM_NAME"] = "VisionGuard Safety"
     sent = []
     original_transport = email_service.transport
     email_service.transport = sent.append
